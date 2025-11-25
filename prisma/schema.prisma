@@ -1,0 +1,47 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String    @unique
+  passwordHash  String
+  plan          String    @default("STUDENT_ORBIT") // Enum: STUDENT_ORBIT, LAUNCH_PRO, GALAXY_PRO_PLUS
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  hostingAccounts HostingAccount[]
+  aiSites         AiSite[]
+}
+
+model HostingAccount {
+  id            String    @id @default(cuid())
+  userId        String
+  user          User      @relation(fields: [userId], references: [id])
+  mofhUsername  String
+  subdomain     String
+  status        String    @default("PENDING") // PENDING, ACTIVE, SUSPENDED
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+model AiSite {
+  id               String    @id @default(cuid())
+  userId           String
+  user             User      @relation(fields: [userId], references: [id])
+  hostingAccountId String?
+  title            String?
+  description      String?
+  generatedHtml    String // TEXT
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+}
