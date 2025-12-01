@@ -1,5 +1,9 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import bcrypt from 'bcryptjs';
+import { emailService } from '@/services/email';
+
+export const dynamic = 'force-dynamic';
 
 export async function POST(request: Request) {
     try {
@@ -16,14 +20,23 @@ export async function POST(request: Request) {
             return NextResponse.json({ error: 'User already exists' }, { status: 400 });
         }
 
+        const hashedPassword = await bcrypt.hash(password, 10);
+
         const user = await prisma.user.create({
             data: {
                 name,
                 email,
-                passwordHash: password, // In real app, hash this!
+                passwordHash: hashedPassword,
                 plan: isStudent ? 'STUDENT_ORBIT' : 'LAUNCH_PRO',
             }
         });
+
+        // Send welcome email
+        try {
+            await emailService.sendWelcomeEmail(email, name || 'User');
+        } catch (e) {
+            console.error("Failed to send welcome email:", e);
+        }
 
         return NextResponse.json({ success: true, user: { id: user.id, email: user.email, name: user.name } });
     } catch (error) {

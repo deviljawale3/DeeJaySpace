@@ -1,28 +1,33 @@
-import { NextResponse } from 'next/server';
-import { prisma } from '@/lib/prisma';
-import AdmZip from 'adm-zip';
 
-export async function POST(request: Request) {
+import { NextResponse } from "next/server";
+import AdmZip from "adm-zip";
+
+export async function POST(req: Request) {
     try {
-        const body = await request.json();
-        const { aiSiteId } = body;
+        const { html, css, assets } = await req.json();
 
-        const site = await prisma.aiSite.findUnique({ where: { id: aiSiteId } });
-        if (!site) return NextResponse.json({ error: 'Site not found' }, { status: 404 });
+        if (!html) {
+            return new NextResponse("HTML content is required", { status: 400 });
+        }
 
         const zip = new AdmZip();
-        zip.addFile("index.html", Buffer.from(site.generatedHtml, "utf8"));
+        zip.addFile("index.html", Buffer.from(html, "utf8"));
 
-        const buffer = zip.toBuffer();
+        if (css) {
+            zip.addFile("style.css", Buffer.from(css, "utf8"));
+        }
 
-        return new NextResponse(buffer, {
+        const zipBuffer = zip.toBuffer();
+
+        return new NextResponse(new Uint8Array(zipBuffer), {
+            status: 200,
             headers: {
-                'Content-Type': 'application/zip',
-                'Content-Disposition': `attachment; filename="${site.title || 'site'}.zip"`
-            }
+                "Content-Type": "application/zip",
+                "Content-Disposition": 'attachment; filename="website.zip"',
+            },
         });
     } catch (error) {
-        console.error(error);
-        return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
+        console.error("[DOWNLOAD_ZIP]", error);
+        return new NextResponse("Internal Error", { status: 500 });
     }
 }

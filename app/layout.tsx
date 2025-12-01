@@ -17,6 +17,8 @@ export const metadata: Metadata = {
   description: "Free student hosting + AI website builder. Launch your website in minutes.",
 };
 
+import { Providers } from "./providers";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -27,7 +29,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-slate-950 text-slate-50`}
       >
-        {children}
+        <Providers>{children}</Providers>
       </body>
     </html>
   );

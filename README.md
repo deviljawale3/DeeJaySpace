@@ -1,36 +1,71 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DeeJaySpace
+
+A full-stack SaaS platform for student hosting and AI website building.
+
+## Features
+
+- **Student Orbit**: Free hosting via MOFH.
+- **AI Launchpad**: Generate websites with Gemini 3.0.
+- **Payments**: Razorpay integration for upgrades.
 
 ## Getting Started
 
-First, run the development server:
+1.  Clone the repo.
+2.  Install dependencies:
+    ```bash
+    npm install
+    ```
+3.  Set up environment variables in `.env`:
+    ```env
+    DATABASE_URL="file:./dev.db"
+    
+    # Authentication (NextAuth.js)
+    NEXTAUTH_URL="http://localhost:3000"
+    NEXTAUTH_SECRET="your-super-secret-key-change-this"
+    
+    # Google OAuth
+    GOOGLE_CLIENT_ID="your-google-client-id"
+    GOOGLE_CLIENT_SECRET="your-google-client-secret"
+    
+    # Email Service (SMTP)
+    SMTP_HOST="smtp.example.com"
+    SMTP_PORT="587"
+    SMTP_SECURE="false"
+    SMTP_USER="your-email@example.com"
+    SMTP_PASS="your-email-password"
+    SMTP_FROM='"DeeJaySpace" <noreply@deejayspace.com>'
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+    # AI Generation
+    GEMINI_API_KEY="your-gemini-key"
+    
+    # Razorpay (Test Mode)
+    RAZORPAY_KEY_ID="rzp_test_..."
+    RAZORPAY_KEY_SECRET="your_secret"
+    APP_BASE_URL="http://localhost:3000"
+    ```
+4.  Initialize the database:
+    ```bash
+    npx prisma db push
+    ```
+5.  Run the dev server:
+    ```bash
+    npm run dev
+    ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Payments (Razorpay) Setup
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1.  Create a [Razorpay](https://razorpay.com/) account.
+2.  Go to Settings > API Keys and generate a Test Key.
+3.  Add `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` to your `.env` file.
+4.  For local development, use a tool like `ngrok` to expose your localhost.
+5.  Add the webhook URL in Razorpay Dashboard: `https://your-domain.com/api/pay/webhook`.
+    - Select events: `payment.captured`, `order.paid`.
+    - Secret: Same as `RAZORPAY_KEY_SECRET` (or configure a separate one if you implement that).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Tech Stack
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Frontend**: Next.js 15 (App Router), Tailwind CSS, Lucide Icons.
+- **Backend**: Next.js API Routes.
+- **Database**: SQLite (Prisma ORM).
+- **AI**: Google Gemini.
+- **Payments**: Razorpay.

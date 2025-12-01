@@ -1,6 +1,6 @@
-export async function createHostingAccount(userId: string, desiredSubdomain: string) {
+export async function createHostingAccount(userId: string, desiredSubdomain: string, domainSuffix: string = '.deejayspace.site') {
     // Mock implementation
-    console.log(`[MOFH] Creating account for user ${userId} with subdomain ${desiredSubdomain}`);
+    console.log(`[MOFH] Creating account for user ${userId} with subdomain ${desiredSubdomain}${domainSuffix}`);
 
     // Simulate API call delay
     await new Promise(resolve => setTimeout(resolve, 1000));
@@ -8,7 +8,7 @@ export async function createHostingAccount(userId: string, desiredSubdomain: str
     // Return mock data
     return {
         mofhUsername: `dj_${desiredSubdomain.substring(0, 8)}`,
-        subdomain: `${desiredSubdomain}.deejayspace.site`,
+        subdomain: `${desiredSubdomain}${domainSuffix}`,
         status: 'ACTIVE'
     };
 }

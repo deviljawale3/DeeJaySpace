@@ -1,53 +1,74 @@
-import Link from 'next/link';
-import { Rocket, Code, CreditCard, Zap, Globe, Cpu, ArrowRight } from 'lucide-react';
+import Link from "next/link";
+import { ArrowRight, Zap, Globe, Code, Rocket, Sparkles, CheckCircle2, Github } from "lucide-react";
 
-export default function Home() {
+export default function LandingPage() {
     return (
-        <div className="flex flex-col gap-20 pb-20">
-            {/* HERO */}
-            <section className="relative pt-20 pb-32 px-4 sm:px-6 lg:px-8 overflow-hidden">
-                <div className="absolute inset-0 -z-10">
-                    <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[500px] bg-cyan-500/20 rounded-full blur-[120px] opacity-50"></div>
-                    <div className="absolute bottom-0 right-0 w-[800px] h-[600px] bg-blue-600/10 rounded-full blur-[100px] opacity-30"></div>
-                </div>
-
-                <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
-                    <div className="text-center lg:text-left">
-                        <h1 className="text-5xl md:text-7xl font-bold tracking-tight mb-6">
-                            Launch your website from <span className="text-gradient">DeeJaySpace.</span>
-                        </h1>
-                        <p className="text-xl text-slate-300 mb-8 max-w-2xl mx-auto lg:mx-0">
-                            Free student hosting with an AI website builder that designs your site in minutes.
-                        </p>
-                        <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-                            <Link href="/auth/register" className="bg-cyan-500 hover:bg-cyan-600 text-white px-8 py-4 rounded-full text-lg font-bold transition-all shadow-[0_0_20px_rgba(6,182,212,0.4)] hover:shadow-[0_0_30px_rgba(6,182,212,0.6)] flex items-center justify-center gap-2">
-                                <Rocket className="w-5 h-5" /> Launch Free as Student
-                            </Link>
-                            <Link href="/ai-builder" className="glass-card hover:bg-white/10 text-white px-8 py-4 rounded-full text-lg font-semibold transition-all flex items-center justify-center gap-2">
-                                <Cpu className="w-5 h-5" /> Try AI Builder Demo
-                            </Link>
-                        </div>
+        <div className="overflow-hidden">
+            {/* HERO SECTION */}
+            <section className="relative pt-32 pb-20 md:pt-48 md:pb-32 px-6">
+                <div className="max-w-7xl mx-auto text-center relative z-10">
+                    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm font-medium text-cyan-400 mb-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
+                        <Sparkles className="w-4 h-4" />
+                        <span>AI-Powered Web Launch System</span>
                     </div>
 
-                    <div className="relative hidden lg:block">
-                        <div className="glass-card p-6 rounded-2xl transform rotate-3 hover:rotate-0 transition-transform duration-500">
-                            <div className="flex items-center justify-between mb-6 border-b border-white/10 pb-4">
-                                <div className="flex items-center gap-3">
-                                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-cyan-400 to-blue-600"></div>
-                                    <div>
-                                        <div className="font-bold">Student Orbit</div>
-                                        <div className="text-xs text-green-400 flex items-center gap-1">● LIVE</div>
+                    <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight mb-8 animate-in fade-in slide-in-from-bottom-8 duration-700 delay-100">
+                        Launch Your Site <br />
+                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 animate-gradient-x">
+                            From Orbit
+                        </span>
+                    </h1>
+
+                    <p className="text-xl md:text-2xl text-slate-400 max-w-2xl mx-auto mb-12 leading-relaxed animate-in fade-in slide-in-from-bottom-8 duration-700 delay-200">
+                        The world's most advanced AI website builder combined with free student hosting. Build, deploy, and scale in seconds.
+                    </p>
+
+                    <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-in fade-in slide-in-from-bottom-8 duration-700 delay-300">
+                        <Link
+                            href="/register"
+                            className="px-8 py-4 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold text-lg flex items-center gap-2 transition-all shadow-[0_0_30px_rgba(6,182,212,0.4)] hover:shadow-[0_0_50px_rgba(6,182,212,0.6)] hover:scale-105"
+                        >
+                            Start Building Free <ArrowRight className="w-5 h-5" />
+                        </Link>
+                        <Link
+                            href="/showcase"
+                            className="px-8 py-4 rounded-full bg-white/5 hover:bg-white/10 text-white font-bold text-lg border border-white/10 hover:border-white/30 transition-all backdrop-blur-sm"
+                        >
+                            View Showcase
+                        </Link>
+                    </div>
+                </div>
+
+                {/* Hero Visual */}
+                <div className="mt-20 relative max-w-5xl mx-auto animate-in fade-in zoom-in duration-1000 delay-500">
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#030014] via-transparent to-transparent z-10" />
+                    <div className="glass-card rounded-2xl border border-white/10 p-2 shadow-[0_0_100px_rgba(112,0,255,0.2)]">
+                        <div className="bg-slate-950 rounded-xl overflow-hidden aspect-video relative group">
+                            <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/10 to-purple-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                            {/* Mock UI */}
+                            <div className="absolute top-0 left-0 right-0 h-10 bg-slate-900 border-b border-white/5 flex items-center px-4 gap-2">
+                                <div className="flex gap-1.5">
+                                    <div className="w-3 h-3 rounded-full bg-red-500/20" />
+                                    <div className="w-3 h-3 rounded-full bg-yellow-500/20" />
+                                    <div className="w-3 h-3 rounded-full bg-green-500/20" />
+                                </div>
+                                <div className="mx-auto w-1/3 h-6 rounded-md bg-white/5" />
+                            </div>
+                            <div className="mt-10 p-8 grid grid-cols-12 gap-6 h-full">
+                                <div className="col-span-3 space-y-4">
+                                    <div className="h-32 rounded-lg bg-white/5 animate-pulse" />
+                                    <div className="h-32 rounded-lg bg-white/5 animate-pulse delay-100" />
+                                </div>
+                                <div className="col-span-9 space-y-4">
+                                    <div className="h-64 rounded-lg bg-gradient-to-br from-cyan-900/20 to-purple-900/20 border border-white/5 flex items-center justify-center">
+                                        <Sparkles className="w-12 h-12 text-cyan-500/50" />
+                                    </div>
+                                    <div className="grid grid-cols-3 gap-4">
+                                        <div className="h-24 rounded-lg bg-white/5" />
+                                        <div className="h-24 rounded-lg bg-white/5" />
+                                        <div className="h-24 rounded-lg bg-white/5" />
                                     </div>
                                 </div>
-                                <div className="text-right">
-                                    <div className="text-xs text-slate-400">AI Sites</div>
-                                    <div className="font-mono">1 / 1</div>
-                                </div>
-                            </div>
-                            <div className="space-y-3">
-                                <div className="h-24 bg-slate-800/50 rounded-lg w-full animate-pulse"></div>
-                                <div className="h-4 bg-slate-800/50 rounded w-3/4 animate-pulse"></div>
-                                <div className="h-4 bg-slate-800/50 rounded w-1/2 animate-pulse"></div>
                             </div>
                         </div>
                     </div>
@@ -55,129 +76,74 @@ export default function Home() {
             </section>
 
             {/* FEATURES */}
-            <section id="features" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">Why Students Love DeeJaySpace</h2>
-                <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-                    {[
-                        { icon: Globe, title: "Free Student Orbit", desc: "Get a free subdomain and hosting forever." },
-                        { icon: Zap, title: "AI Launchpad", desc: "Generate a complete site in seconds with Gemini 3." },
-                        { icon: CreditCard, title: "No Credit Card", desc: "Start completely free. Upgrade only when you grow." },
-                        { icon: Code, title: "Developer Friendly", desc: "Full PHP/MySQL access and File Manager included." },
-                    ].map((f, i) => (
-                        <div key={i} className="glass-card p-6 rounded-xl hover:bg-white/5 transition-colors">
-                            <f.icon className="w-10 h-10 text-cyan-400 mb-4" />
-                            <h3 className="text-xl font-bold mb-2">{f.title}</h3>
-                            <p className="text-slate-400">{f.desc}</p>
-                        </div>
-                    ))}
+            <section className="py-32 px-6 relative">
+                <div className="max-w-7xl mx-auto">
+                    <div className="text-center mb-20">
+                        <h2 className="text-3xl md:text-5xl font-bold mb-6">Powered by <span className="text-gradient">Next-Gen Tech</span></h2>
+                        <p className="text-slate-400 text-lg max-w-2xl mx-auto">Everything you need to build, deploy, and manage your web presence in one futuristic dashboard.</p>
+                    </div>
+
+                    <div className="grid md:grid-cols-3 gap-8">
+                        <FeatureCard
+                            icon={<Globe className="w-8 h-8 text-cyan-400" />}
+                            title="Free Student Hosting"
+                            description="Deploy your projects instantly. Get free subdomains, SSL certificates, and unlimited bandwidth for your portfolio."
+                            color="cyan"
+                        />
+                        <FeatureCard
+                            icon={<Github className="w-8 h-8 text-white" />}
+                            title="GitHub Deployment"
+                            description="Connect your GitHub repository and deploy in seconds. We handle the build and hosting automatically."
+                            color="purple"
+                        />
+                        <FeatureCard
+                            icon={<Zap className="w-8 h-8 text-yellow-400" />}
+                            title="AI Website Builder"
+                            description="No code? No problem. Describe your dream site and watch our AI architect it in seconds."
+                            color="yellow"
+                        />
+                    </div>
                 </div>
             </section>
 
-            {/* HOW IT WORKS */}
-            <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                <h2 className="text-3xl md:text-4xl font-bold mb-16">How It Works</h2>
-                <div className="grid md:grid-cols-3 gap-8 relative">
-                    {[
-                        { step: "1", title: "Sign Up Free", desc: "Create your account in 30 seconds." },
-                        { step: "2", title: "Generate with AI", desc: "Describe your dream site and watch it build." },
-                        { step: "3", title: "Publish Instantly", desc: "One click to go live on your free domain." },
-                    ].map((s, i) => (
-                        <div key={i} className="relative z-10">
-                            <div className="w-16 h-16 rounded-full bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-2xl font-bold mx-auto mb-6 shadow-lg shadow-cyan-500/30">
-                                {s.step}
-                            </div>
-                            <h3 className="text-xl font-bold mb-2">{s.title}</h3>
-                            <p className="text-slate-400">{s.desc}</p>
-                        </div>
-                    ))}
-                    {/* Connecting line (desktop only) */}
-                    <div className="hidden md:block absolute top-8 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-cyan-500/50 to-transparent -z-0"></div>
-                </div>
-            </section>
+            {/* CTA */}
+            <section className="py-32 px-6 relative overflow-hidden">
+                <div className="absolute inset-0 bg-gradient-to-b from-cyan-900/10 to-purple-900/10 pointer-events-none" />
+                <div className="max-w-5xl mx-auto glass-card rounded-3xl p-12 md:p-20 text-center relative border border-white/10">
+                    <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-cyan-500 via-purple-500 to-pink-500" />
 
-            {/* AI PREVIEW */}
-            <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="glass-card rounded-3xl p-8 md:p-12 grid lg:grid-cols-2 gap-12 items-center">
-                    <div>
-                        <h2 className="text-3xl md:text-4xl font-bold mb-6">AI Launchpad</h2>
-                        <p className="text-lg text-slate-300 mb-6">
-                            Don't know how to code? No problem. Our Gemini-powered AI builder creates stunning, responsive websites based on your simple description.
-                        </p>
-                        <p className="text-lg text-slate-300 mb-8">
-                            Just type "I want a portfolio for my photography" and get a full site in seconds.
-                        </p>
-                        <Link href="/ai-builder" className="inline-flex items-center gap-2 text-cyan-400 font-bold hover:text-cyan-300 transition-colors">
-                            Open AI Launchpad <ArrowRight className="w-5 h-5" />
+                    <h2 className="text-4xl md:text-6xl font-bold mb-8">Ready for Liftoff?</h2>
+                    <p className="text-xl text-slate-300 mb-12 max-w-2xl mx-auto">
+                        Join thousands of students and creators building the future of the web with DeeJaySpace.
+                    </p>
+
+                    <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
+                        <Link
+                            href="/register"
+                            className="px-10 py-5 rounded-full bg-white text-slate-950 font-bold text-xl hover:bg-cyan-50 transition-all shadow-[0_0_40px_rgba(255,255,255,0.3)] hover:shadow-[0_0_60px_rgba(255,255,255,0.5)] hover:scale-105"
+                        >
+                            Get Started Now
                         </Link>
-                    </div>
-                    <div className="relative">
-                        {/* Mock Browser */}
-                        <div className="bg-slate-900 rounded-lg border border-slate-700 overflow-hidden shadow-2xl">
-                            <div className="bg-slate-800 px-4 py-2 flex items-center gap-2 border-b border-slate-700">
-                                <div className="flex gap-1.5">
-                                    <div className="w-3 h-3 rounded-full bg-red-500"></div>
-                                    <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
-                                    <div className="w-3 h-3 rounded-full bg-green-500"></div>
-                                </div>
-                                <div className="bg-slate-900 flex-1 mx-4 rounded text-xs text-slate-400 py-1 px-2 text-center">
-                                    mysite.deejayspace.site
-                                </div>
-                            </div>
-                            <div className="p-4 bg-slate-950 h-64 flex flex-col items-center justify-center text-center relative overflow-hidden">
-                                <div className="absolute inset-0 bg-gradient-to-br from-purple-900/20 to-cyan-900/20"></div>
-                                <h3 className="text-2xl font-bold mb-2 relative z-10">My Awesome Portfolio</h3>
-                                <button className="bg-white text-black px-4 py-1.5 rounded-full text-sm font-bold relative z-10">Hire Me</button>
-                            </div>
+                        <div className="flex items-center gap-2 text-slate-400 text-sm">
+                            <CheckCircle2 className="w-4 h-4 text-green-400" /> No credit card required
                         </div>
                     </div>
                 </div>
             </section>
+        </div>
+    );
+}
 
-            {/* PRICING TEASER */}
-            <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                <h2 className="text-3xl md:text-4xl font-bold mb-6">Plans for Every Orbit</h2>
-                <p className="text-slate-400 mb-12 max-w-2xl mx-auto">Start for free, upgrade for power.</p>
-                <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-                    <div className="glass-card p-8 rounded-2xl border-t-4 border-slate-500">
-                        <h3 className="text-xl font-bold mb-2">Student Orbit</h3>
-                        <div className="text-3xl font-bold mb-4">₹0<span className="text-sm font-normal text-slate-400">/mo</span></div>
-                        <p className="text-sm text-slate-400 mb-6">1 AI Site • Free Hosting</p>
-                    </div>
-                    <div className="glass-card p-8 rounded-2xl border-t-4 border-cyan-500 relative transform md:-translate-y-4">
-                        <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-cyan-500 text-black text-xs font-bold px-3 py-1 rounded-full">MOST POPULAR</div>
-                        <h3 className="text-xl font-bold mb-2">Launch Pro</h3>
-                        <div className="text-3xl font-bold mb-4">₹29<span className="text-sm font-normal text-slate-400">/mo</span></div>
-                        <p className="text-sm text-slate-400 mb-6">5 AI Sites • Custom Domain</p>
-                    </div>
-                    <div className="glass-card p-8 rounded-2xl border-t-4 border-purple-500">
-                        <h3 className="text-xl font-bold mb-2">Galaxy Pro+</h3>
-                        <div className="text-3xl font-bold mb-4">₹79<span className="text-sm font-normal text-slate-400">/mo</span></div>
-                        <p className="text-sm text-slate-400 mb-6">Unlimited AI • Priority Support</p>
-                    </div>
-                </div>
-                <div className="mt-12">
-                    <Link href="/pricing" className="bg-white/10 hover:bg-white/20 text-white px-8 py-3 rounded-full font-semibold transition-colors">
-                        View Full Pricing
-                    </Link>
-                </div>
-            </section>
-
-            {/* FAQ */}
-            <section className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-                <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center">Frequently Asked Questions</h2>
-                <div className="space-y-4">
-                    {[
-                        { q: "Is the hosting really free?", a: "Yes! Our Student Orbit plan is 100% free forever, powered by MyOwnFreeHost." },
-                        { q: "Can I connect my own domain?", a: "Yes, on the Launch Pro plan (₹29/mo) and above." },
-                        { q: "How does the AI builder work?", a: "You describe your site, and our Gemini 3 powered engine generates the code for you." },
-                    ].map((faq, i) => (
-                        <div key={i} className="glass-card p-6 rounded-xl">
-                            <h3 className="font-bold mb-2">{faq.q}</h3>
-                            <p className="text-slate-400">{faq.a}</p>
-                        </div>
-                    ))}
-                </div>
-            </section>
+function FeatureCard({ icon, title, description, color }: { icon: React.ReactNode, title: string, description: string, color: string }) {
+    return (
+        <div className="glass-card p-8 rounded-2xl border border-white/5 hover:border-white/10 transition-all hover:-translate-y-2 group">
+            <div className={`w-16 h-16 rounded-2xl bg-${color}-500/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500`}>
+                {icon}
+            </div>
+            <h3 className="text-xl font-bold mb-4 group-hover:text-white transition-colors">{title}</h3>
+            <p className="text-slate-400 leading-relaxed">
+                {description}
+            </p>
         </div>
     );
 }

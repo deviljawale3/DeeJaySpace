@@ -4,6 +4,8 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
+import { signIn } from 'next-auth/react';
+
 export default function LoginPage() {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
@@ -15,18 +17,16 @@ export default function LoginPage() {
         setLoading(true);
 
         try {
-            const res = await fetch('/api/auth/login', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email, password })
+            const result = await signIn('credentials', {
+                redirect: false,
+                email,
+                password,
             });
-            const data = await res.json();
 
-            if (data.success) {
-                localStorage.setItem('user', JSON.stringify(data.user));
-                router.push('/dashboard');
+            if (result?.error) {
+                alert(result.error);
             } else {
-                alert(data.error || 'Login failed');
+                router.push('/dashboard');
             }
         } catch (err) {
             console.error(err);
@@ -62,7 +62,7 @@ export default function LoginPage() {
                 </div>
 
                 <div className="text-right">
-                    <Link href="#" className="text-sm text-cyan-400 hover:text-cyan-300">Forgot password?</Link>
+                    <Link href="/forgot-password" className="text-sm text-cyan-400 hover:text-cyan-300">Forgot password?</Link>
                 </div>
 
                 <button
@@ -75,7 +75,7 @@ export default function LoginPage() {
             </form>
 
             <div className="mt-6 text-center text-sm text-slate-400">
-                Don't have an account? <Link href="/auth/register" className="text-white hover:underline">Create a free account</Link>
+                Don't have an account? <Link href="/register" className="text-white hover:underline">Create a free account</Link>
             </div>
         </div>
     );

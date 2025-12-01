@@ -64,53 +64,73 @@ Output format:
 - RETURN ONLY a single HTML document starting with <!DOCTYPE html> and ending with </html>.
 - No markdown, no comments.`;
 
+
 export async function generateSiteHtml(
-    params: {
-        projectName: string;
-        description: string;
-        style: string;
-        pages: string[];
-        goal: string;
-        language?: string;
-    }
+  params: {
+    projectName: string;
+    description: string;
+    style: string;
+    pages: string[];
+    goal: string;
+    language?: string;
+    siteType?: string; // e.g., "landing", "product", "business", "portfolio"
+    fileContext?: { mimeType: string; data: string }[]; // Base64 encoded files
+  }
 ): Promise<string> {
-    const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = process.env.GEMINI_API_KEY;
 
-    if (!apiKey || apiKey === 'placeholder_key') {
-        console.log('[Gemini] No valid API key. Returning mock HTML.');
-        return mockHtml(params.projectName);
-    }
+  if (!apiKey || apiKey === 'placeholder_key') {
+    console.log('[Gemini] No valid API key. Returning mock HTML.');
+    return mockHtml(params.projectName);
+  }
 
-    try {
-        const genAI = new GoogleGenerativeAI(apiKey);
-        const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" }); // Using 1.5 Flash for speed/cost, or 3 if available/requested. Prompt said Gemini 3, but 1.5 is current stable via SDK usually. I'll stick to 1.5 Flash or Pro as "Gemini 3" might be a marketing name or future. I'll use "gemini-1.5-pro" for better quality.
-        // Actually prompt said "Gemini 3". I will assume "gemini-1.5-pro" is the best proxy or if "gemini-2.0-flash-exp" is available. I'll use "gemini-1.5-flash" for speed in this demo context.
+  try {
+    const genAI = new GoogleGenerativeAI(apiKey);
+    const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
 
-        const userPrompt = `
+    const userPrompt = `
       Project Name: ${params.projectName}
       Description: ${params.description}
       Style: ${params.style}
+      Site Type: ${params.siteType || 'General'}
       Pages/Sections: ${params.pages.join(', ')}
       Primary Goal: ${params.goal}
       Language: ${params.language || 'English'}
+      
+      Instructions:
+      - Create a ${params.siteType || 'general'} website.
+      - Use the provided file context (images/docs) to inform the design and content if available.
     `;
 
-        const result = await model.generateContent([SYSTEM_PROMPT, userPrompt]);
-        const response = await result.response;
-        let text = response.text();
+    const parts: any[] = [SYSTEM_PROMPT, userPrompt];
 
-        // Cleanup markdown code blocks if present
-        text = text.replace(/```html/g, '').replace(/```/g, '');
-
-        return text;
-    } catch (error) {
-        console.error("Gemini generation failed:", error);
-        return mockHtml(params.projectName, true);
+    if (params.fileContext && params.fileContext.length > 0) {
+      params.fileContext.forEach(file => {
+        parts.push({
+          inlineData: {
+            data: file.data,
+            mimeType: file.mimeType
+          }
+        });
+      });
     }
+
+    const result = await model.generateContent(parts);
+    const response = await result.response;
+    let text = response.text();
+
+    // Cleanup markdown code blocks if present
+    text = text.replace(/```html/g, '').replace(/```/g, '');
+
+    return text;
+  } catch (error) {
+    console.error("Gemini generation failed:", error);
+    return mockHtml(params.projectName, true);
+  }
 }
 
 function mockHtml(projectName: string, isError = false) {
-    return `<!DOCTYPE html>
+  return `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
